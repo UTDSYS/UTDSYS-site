@@ -80,6 +80,7 @@ export default function OurWork({ page = false }: { page?: boolean }) {
             <Showcase
               key={s.slug}
               flip={i % 2 === 1}
+              desk={quantDesk.name}
               status={s.status}
               title={s.name}
               subtitle={s.tagline}
@@ -98,6 +99,7 @@ export default function OurWork({ page = false }: { page?: boolean }) {
             <Showcase
               key={r.slug}
               flip={i % 2 === 1}
+              desk={fundDesk.name}
               status={`${r.rating} · ${dateFmt.format(new Date(`${r.date}T00:00:00Z`))}`}
               title={r.company}
               subtitle={r.headline}

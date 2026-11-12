@@ -9,6 +9,10 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
+// Skip plays the rest of the ride by itself, quickly, then moves on to the
+// next section: SKIP_MS for the whole ride, less if it was partway through.
+const SKIP_MS = 1500;
+
 /**
  * The home page: a scroll runway over a lit 3D loss surface. The canvas
  * sticks to the screen while the page scrolls; the camera rides one
@@ -18,24 +22,47 @@ const smooth = (a: number, b: number, x: number) => {
  * work follows below (components/showcase/OurWork.tsx).
  */
 export default function LandscapeHero() {
-  const { eyebrow, primary, lede, landscapeNote, scrollCue, skipLabel } = content.hero;
+  const { eyebrow, primary, lede, landscapeNote, scrollCue, skipLabel, checkpointsHeading, checkpoints } = content.hero;
   const runway = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const stat = useRef<HTMLParagraphElement>(null);
   const note = useRef<HTMLParagraphElement>(null);
   const cue = useRef<HTMLDivElement>(null);
+  const stages = useRef<HTMLDivElement>(null);
+  const readout = useRef<HTMLDivElement>(null);
+  const skip = useRef<HTMLButtonElement>(null);
+  const fade = useRef<HTMLDivElement>(null);
+  const stageRows = useRef<(HTMLLIElement | null)[]>([]);
+  // set while Skip is playing the ride: where it started from, and when
+  const skipping = useRef<{ from: number; start: number } | null>(null);
+
+  // how far the page has scrolled through the ride (0 to 1)
+  const scrolled = () => {
+    const el = runway.current;
+    if (!el) return 0;
+    const r = el.getBoundingClientRect();
+    const span = r.height - window.innerHeight;
+    return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+  };
 
   useEffect(() => {
     let disposed = false;
     let landscape: { dispose: () => void } | null = null;
 
+    // the ride follows the scroll, unless Skip is playing it
     const progress = () => {
-      const el = runway.current;
-      if (!el) return 0;
-      const r = el.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      const run = skipping.current;
+      if (run) {
+        const t = (performance.now() - run.start) / (SKIP_MS * (1 - run.from));
+        if (t < 1.1) return run.from + (1 - run.from) * smooth(0, 1, t);
+        // played out, with a beat on the map: on to the next section
+        skipping.current = null;
+        const about = document.getElementById("about");
+        if (about) window.scrollTo({ top: about.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+        return 1;
+      }
+      return scrolled();
     };
 
     // Fade the opening copy with the camera's smoothed progress, not the raw scroll.
@@ -48,6 +75,20 @@ export default function LandscapeHero() {
       }
       if (cue.current) cue.current.style.opacity = String(1 - smooth(0, 0.02, p));
       if (note.current) note.current.style.opacity = String(1 - smooth(0.02, 0.06, p));
+      // at the end the map dissolves into the page, and everything over it
+      // goes with it, so the section below arrives without a seam
+      // (About rises over the ride's last screen, its text arriving at p ≈ 0.9)
+      const out = smooth(0.8, 0.96, p);
+      if (fade.current) fade.current.style.opacity = String(out);
+      if (readout.current) readout.current.style.opacity = String(1 - out);
+      if (skip.current) skip.current.style.opacity = String(1 - out);
+      // the checkpoints take the wordmark's place once it has gone
+      if (stages.current) stages.current.style.opacity = String(smooth(0.05, 0.09, p) * (1 - out));
+      let current = 0;
+      checkpoints.forEach((c, i) => {
+        if (p >= c.from) current = i;
+      });
+      stageRows.current.forEach((row, i) => row?.toggleAttribute("data-current", i === current));
       if (s && stat.current) stat.current.textContent = s;
     };
 
@@ -64,13 +105,15 @@ export default function LandscapeHero() {
       disposed = true;
       landscape?.dispose();
     };
-  }, []);
+  }, [checkpoints]);
 
   return (
     <>
       <section ref={runway} className="landscape-runway relative h-[600svh] bg-[#050b1c] text-white">
         <div className="sticky top-0 h-svh overflow-hidden">
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 block h-full w-full" />
+          {/* the page's own ground, faded in over the map as the ride ends */}
+          <div ref={fade} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] bg-[#050b1c] opacity-0" />
 
           <div
             ref={copy}
@@ -94,7 +137,10 @@ export default function LandscapeHero() {
           </div>
 
 
-          <div className="pointer-events-none absolute right-6 top-24 z-10 text-right sm:top-auto sm:bottom-[clamp(32px,9vh,96px)] sm:right-10">
+          <div
+            ref={readout}
+            className="pointer-events-none absolute right-6 top-24 z-10 text-right sm:top-auto sm:bottom-[clamp(32px,9vh,96px)] sm:right-10"
+          >
             <p className="font-display text-[clamp(1.375rem,2.2vw,2rem)] italic text-white/90">θ ← θ − η∇L(θ)</p>
             <p ref={stat} className="mt-2 text-sm tabular-nums text-white/65">
               step 0
@@ -104,23 +150,46 @@ export default function LandscapeHero() {
             </p>
           </div>
 
+          {/* where the ride is: one line per checkpoint, the current one lit */}
+          <div
+            ref={stages}
+            className="pointer-events-none absolute bottom-[clamp(32px,9vh,96px)] left-6 z-10 opacity-0 sm:left-10 lg:left-[clamp(40px,5vw,80px)]"
+          >
+            <p className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-white/55">{checkpointsHeading}</p>
+            <ol className="mt-4 space-y-2.5">
+              {checkpoints.map((c, i) => (
+                <li
+                  key={c.label}
+                  ref={(el) => {
+                    stageRows.current[i] = el;
+                  }}
+                  className="landscape-stage grid grid-cols-[0.5rem_7.5rem_minmax(0,1fr)] items-baseline gap-x-3 text-white/45 transition-colors duration-300"
+                >
+                  <span aria-hidden="true" className="landscape-stage-mark h-2 w-2 translate-y-[-1px] bg-white/25 transition-colors duration-300" />
+                  <span className="font-mono text-[0.8125rem] uppercase tracking-[0.12em]">{c.label}</span>
+                  <span className="text-sm">{c.note}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
           {/* the one instruction on the page: scroll, and the camera follows the ball down */}
           <div
             ref={cue}
-            className="pointer-events-none absolute bottom-16 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
+            className="pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
           >
             <span className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-white/75">{scrollCue}</span>
             <span aria-hidden="true" className="landscape-cue h-10 w-px" />
           </div>
 
-          {/* for anyone who doesn't want the ride: straight past it to the group */}
+          {/* for anyone who doesn't want to scroll it: the rest plays by itself, quickly */}
           <button
+            ref={skip}
             type="button"
             onClick={() => {
-              const about = document.getElementById("about");
-              if (about) window.scrollTo({ top: about.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+              if (!skipping.current) skipping.current = { from: scrolled(), start: performance.now() };
             }}
-            className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 px-3 py-2 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-white/60 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            className="absolute bottom-4 right-4 z-20 px-3 py-2 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-white/65 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:right-7"
           >
             {skipLabel} ↓
           </button>

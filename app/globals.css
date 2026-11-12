@@ -219,6 +219,13 @@ body {
   transform-origin: top;
   animation: landscape-cue 1.8s ease-in-out infinite;
 }
+/* the ride's current checkpoint */
+.landscape-stage[data-current] {
+  color: #ffffff;
+}
+.landscape-stage[data-current] .landscape-stage-mark {
+  background-color: var(--color-signal);
+}
 .landscape-wordmark {
   text-shadow: 0 2px 36px rgb(5 11 28 / 0.8);
 }

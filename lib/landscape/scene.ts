@@ -266,8 +266,14 @@ export function createLandscape(
     raf = requestAnimationFrame(tick);
     if (!visible) return;
     const goal = getProgress();
+    // ease toward the scroll position; after a jump (the brand link back to
+    // the top, an anchor link down the page) cut straight there, rather than
+    // replaying the whole ride
     p += (goal - p) * (reduce ? 1 : 0.06);
-    if (Math.abs(goal - p) < 1e-4) p = goal;
+    if (Math.abs(goal - p) < 1e-4 || Math.abs(goal - p) > 0.3) {
+      p = goal;
+      lift = 0;
+    }
 
     // the ball moves at an even speed through the descent stage
     const u = evenly(THREE.MathUtils.clamp((p - IN_END) / (OUT_END - IN_END), 0, 1));
@@ -277,7 +283,7 @@ export function createLandscape(
     ball.visible = trail.visible = p > 0.04;
 
     // the camera, by stage; while it follows it keeps its eye on the ball
-    aim.lerp(ball.position, reduce ? 1 : 0.08);
+    aim.lerp(ball.position, reduce ? 1 : 0.2);
     let onBall: number;
     if (p < IN_END) {
       const t = ease(p / IN_END);

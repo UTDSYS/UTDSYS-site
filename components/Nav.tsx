@@ -33,6 +33,13 @@ export default function Nav() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:py-5">
         <Link
           href="/"
+          // on the home page itself, go back to the very top: the start of the ride
+          onClick={(e) => {
+            if (pathname !== "/") return;
+            e.preventDefault();
+            setOpen(false);
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }}
           className="flex items-center gap-3 font-display text-lg font-semibold tracking-tight text-ink transition hover:text-signal-soft"
         >
           <Image src="/logo.png" alt="" width={40} height={40} priority className="h-10 w-10 shrink-0" />

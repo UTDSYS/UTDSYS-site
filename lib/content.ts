@@ -83,7 +83,17 @@ const content = {
     },
     landscapeNote: "Gradient descent on an illustrative loss surface.",
     scrollCue: "Scroll",
-    skipLabel: "Skip",
+    skipLabel: "Skip intro",
+    // The ride's checkpoints, listed beside it once the wordmark has faded;
+    // each is current from `from` (ride progress, 0 to 1) to the next one's.
+    checkpointsHeading: "Gradient descent",
+    checkpoints: [
+      { label: "Initialize", note: "A starting guess, θ₀", from: 0 },
+      { label: "Descend", note: "Step against the gradient, −η∇L", from: 0.14 },
+      { label: "Accelerate", note: "Momentum carries it over small bumps", from: 0.3 },
+      { label: "Converge", note: "∇L ≈ 0 in the deepest valley", from: 0.5 },
+      { label: "Map", note: "The whole surface, from above", from: 0.64 },
+    ],
   },
   nav: {
     links: [

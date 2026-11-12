@@ -3,8 +3,8 @@ import Link from "next/link";
 const label = "font-mono text-[0.75rem] uppercase tracking-[0.1em]";
 
 type Props = {
-  /** which desk the work comes from; left out where a section already says */
-  desk?: string;
+  /** which desk the work comes from, shown above the title */
+  desk: string;
   /** where it stands now, e.g. "Paper trading on Alpaca" or "Buy · 17 Jul 2026" */
   status: string;
   title: string;
