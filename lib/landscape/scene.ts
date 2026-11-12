@@ -3,11 +3,9 @@ import { HERO_START_DEG, L, descend } from "./loss";
 
 /**
  * The home page's landscape: a matte loss surface, like a machined model,
- * with fine contour lines,
- * optimizers rolling down it, and a camera that rides one of them as the
- * page scrolls. `getProgress` returns the scroll position through the hero
- * (0 to 1); `onFrame` gets the smoothed value each frame so the page can
- * fade its captions in step with the camera.
+ * with fine contour lines and one optimizer rolling down it, the camera
+ * following. `getProgress` returns how far through the ride it is (0 to 1);
+ * `onFrame` gets the smoothed value and a readout each frame.
  */
 export type Landscape = { dispose: () => void };
 
@@ -155,7 +153,7 @@ export function createLandscape(
   // ---- the ball and the line it leaves
   // The run settles with ever smaller swings across the valley floor; the ride
   // ends once the ball stays within 0.3 of where it comes to rest, since the
-  // swings after that are too small to see and would only stall the scroll.
+  // swings after that are too small to see and would only stall the ride.
   const all = heroPath.map(([x, y]) => toWorld(x, y, 0.22));
   const rest = all[all.length - 1];
   let arrive = all.length - 1;
@@ -172,13 +170,12 @@ export function createLandscape(
   scene.add(ball, trail);
   const pathCurve = new THREE.CatmullRomCurve3(heroW.filter((_, i) => i % 6 === 0 || i === heroW.length - 1));
 
-  // ---- camera, in three stages of the scroll:
+  // ---- camera, in three stages of the ride:
   //   0 → IN_END        the opening shot moves over to the ball
   //   IN_END → OUT_END  the ball descends and the camera follows it
   //   OUT_END → 1       the camera rises to a top-down map
   // Each stage eases in and out, and the descent moves the ball at an even
-  // speed along its path, so every bit of scroll moves the scene by about
-  // the same amount.
+  // speed along its path, so the ride moves at about the same pace throughout.
   // Through the descent the camera holds one height, high above the whole
   // surface, so it never dips in toward the ball and back out. It sits off
   // the ball in a direction set at the start and turned only slowly through

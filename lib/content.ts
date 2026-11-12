@@ -83,7 +83,6 @@ const content = {
     },
     landscapeNote: "Gradient descent on an illustrative loss surface.",
     scrollCue: "Scroll",
-    skipLabel: "Skip",
   },
   nav: {
     links: [
