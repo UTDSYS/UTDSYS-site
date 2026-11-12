@@ -52,7 +52,9 @@ function Desk({
  * reports, each project a showcase with the story on one side and its data
  * on the other, alternating within a desk. On the home page it follows the
  * landscape; at /work (`page`) it is the page the nav links to, so going
- * there never replays the landscape.
+ * there never replays the landscape. On the home page it can slide up under
+ * the end of the ride (About overlaps the ride's last screen), so it sits
+ * above the ride's stage (relative z-10) rather than behind it.
  */
 export default function OurWork({ page = false }: { page?: boolean }) {
   const Heading = page ? "h1" : "h2";
@@ -60,7 +62,7 @@ export default function OurWork({ page = false }: { page?: boolean }) {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className={`scroll-mt-8 bg-[#050b1c] px-6 pb-24 text-white sm:px-10 ${page ? "pt-32 sm:pt-40" : "pt-24 sm:pt-32"}`}
+      className={`relative z-10 scroll-mt-8 bg-[#050b1c] px-6 pb-24 text-white sm:px-10 ${page ? "pt-32 sm:pt-40" : "pt-24 sm:pt-32"}`}
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
