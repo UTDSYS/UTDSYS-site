@@ -51,7 +51,7 @@ export default function GetInvolvedPage() {
               </h1>
               {/* two thick bars set off to the side, the second shorter */}
               <div aria-hidden="true" className="mt-8 flex flex-col gap-2 sm:mt-10">
-                <div className="h-2 w-40 bg-white sm:w-56" />
+                <div className="h-2 w-40 bg-white/[0.03] sm:w-56" />
                 <div className="h-2 w-20 bg-signal sm:w-28" />
               </div>
             </div>
@@ -149,14 +149,14 @@ export default function GetInvolvedPage() {
           <p className="mt-10 text-base text-white/70">
             {desksPrompt}{" "}
             <Link
-              href="/quantitative-research"
+              href="/work#quantitative"
               className="font-semibold text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white"
             >
               Quantitative
             </Link>{" "}
             and{" "}
             <Link
-              href="/fundamental-research"
+              href="/work#fundamental"
               className="font-semibold text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white"
             >
               Fundamental
@@ -171,7 +171,7 @@ export default function GetInvolvedPage() {
       <section
         id="contact"
         aria-label="Direct contact"
-        className="scroll-mt-24 border-t border-navy/10 bg-white"
+        className="scroll-mt-24 border-t border-navy/10 bg-white/[0.03]"
       >
         <div className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
           <ul className="grid border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
@@ -185,7 +185,7 @@ export default function GetInvolvedPage() {
                   <span className="flex items-center gap-2.5 text-sm font-medium text-navy/70">
                     <ChannelIcon
                       label={c.label}
-                      className="h-5 w-5 text-signal-deep"
+                      className="h-5 w-5 text-signal-soft"
                     />
                     {c.label}
                   </span>
@@ -195,7 +195,7 @@ export default function GetInvolvedPage() {
                     {...(isEmail
                       ? {}
                       : { target: "_blank", rel: "noopener noreferrer" })}
-                    className="font-display mt-3 block text-lg font-semibold tracking-tight text-ink transition hover:text-signal-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+                    className="font-display mt-3 block text-lg font-semibold tracking-tight text-ink transition hover:text-signal-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
                   >
                     {breakable(c.value)}
                   </a>

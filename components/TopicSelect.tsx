@@ -114,12 +114,12 @@ export default function TopicSelect<T extends string>({
   const dark = tone === "dark";
   const fieldCls = dark
     ? "border-white/20 bg-white/[0.06] text-white focus-visible:border-[#9db3ff] focus-visible:ring-[#9db3ff]/25"
-    : "border-navy/20 bg-white text-ink focus-visible:border-signal-deep focus-visible:ring-signal/20";
+    : "border-navy/20 bg-white/[0.03] text-ink focus-visible:border-signal-deep focus-visible:ring-signal/20";
   const panelCls = dark
     ? "border-white/20 bg-[#13234a] text-white shadow-[0_24px_48px_-20px_rgb(0_0_0/0.7)]"
-    : "border-navy/20 bg-white text-ink shadow-[0_24px_48px_-24px_rgb(14_24_48/0.4)]";
+    : "border-navy/20 bg-white/[0.03] text-ink shadow-[0_24px_48px_-24px_rgb(14_24_48/0.4)]";
   const activeCls = dark ? "bg-white/10" : "bg-navy/[0.06]";
-  const checkCls = dark ? "text-[#9db3ff]" : "text-signal-deep";
+  const checkCls = dark ? "text-[#9db3ff]" : "text-signal-soft";
 
   return (
     <div ref={root} className="relative flex flex-col gap-1.5">

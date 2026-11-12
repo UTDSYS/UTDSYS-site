@@ -1,10 +1,10 @@
+import ContourField from "@/components/ContourField";
 import Crest from "@/components/Crest";
 
 /**
- * The navy page header shared by Team, Get involved and Contact: eyebrow,
- * a large heading and an intro on the left, the crest on the right from md
- * up. Pages render it directly under a `pt` that clears the fixed nav, so
- * the nav's translucent bar never sits over the navy.
+ * The Team page header: eyebrow, a large heading and an intro on the left,
+ * the crest on the right from md up, over the loss surface's contour lines,
+ * which fade out behind the text.
  */
 export default function Masthead({
   eyebrow,
@@ -16,8 +16,9 @@ export default function Masthead({
   intro?: string;
 }) {
   return (
-    <header className="team-masthead text-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 sm:py-20 md:grid-cols-[minmax(0,1fr)_auto]">
+    <header className="team-masthead relative overflow-hidden text-white">
+      <ContourField className="absolute inset-0 h-full w-full" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 sm:py-20 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <p className="font-display text-[0.9375rem] font-semibold tracking-tight text-white/70 sm:text-base">
             {eyebrow}
@@ -29,7 +30,7 @@ export default function Masthead({
               below: every member the same size, the last one lit */}
           <div aria-hidden="true" className="mt-8 flex gap-1.5 sm:mt-10">
             {[0, 1, 2, 3].map((i) => (
-              <span key={i} className="h-2 w-10 bg-white sm:w-14" />
+              <span key={i} className="h-2 w-10 bg-white/[0.03] sm:w-14" />
             ))}
             <span className="h-2 w-10 bg-signal sm:w-14" />
           </div>

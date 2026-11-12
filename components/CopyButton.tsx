@@ -26,7 +26,7 @@ export default function CopyButton({ value, targetId }: { value: string; targetI
     <button
       type="button"
       onClick={copy}
-      className="relative z-10 rounded-full border border-navy/20 px-4 py-2 text-sm font-medium text-navy transition hover:border-signal-deep hover:text-signal-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+      className="relative z-10 rounded-full border border-navy/20 px-4 py-2 text-sm font-medium text-navy transition hover:border-signal-deep hover:text-signal-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
     >
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>

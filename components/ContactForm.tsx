@@ -21,9 +21,9 @@ const styles = {
   light: {
     label: "text-sm font-medium text-navy",
     field:
-      "w-full border border-navy/20 bg-white px-3.5 py-2.5 text-base text-ink outline-none transition focus:border-signal-deep focus:ring-2 focus:ring-signal/20",
+      "w-full border border-navy/20 bg-white/[0.03] px-3.5 py-2.5 text-base text-ink outline-none transition focus:border-signal-deep focus:ring-2 focus:ring-signal/20",
     submit: "deep" as const,
-    success: "border border-navy/20 bg-white text-ink",
+    success: "border border-navy/20 bg-white/[0.03] text-ink",
     error: "text-red-700",
   },
   dark: {

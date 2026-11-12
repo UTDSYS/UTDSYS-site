@@ -5,9 +5,9 @@ import type { ResearchReport } from "@/lib/content";
 import type { PricePoint, Quote } from "@/lib/quotes";
 import { UP, formatPct, formatPrice, moveColor } from "@/lib/research";
 
-const NAVY = "#1b2a4a";
-const INK = "#0e1830";
-const TARGET = "#1d3fb8";
+const NAVY = "#c8d2ea";
+const INK = "#ffffff";
+const TARGET = "#a9bbff";
 const POLL_MS = 60_000;
 const DAY = 86_400_000;
 
@@ -221,7 +221,7 @@ export default function CallTracker({
   const clearOfPills = (y: number) => pills.every((p) => Math.abs(p.y - y) > PILL_H / 2 + 6);
 
   return (
-    <section aria-labelledby="tracker" className="relative mt-6 rounded-sm border border-navy/12 bg-white p-5 md:p-10">
+    <section aria-labelledby="tracker" className="relative mt-6 rounded-sm border border-navy/12 bg-white/[0.03] p-5 md:p-10">
       <div className="relative flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 id="tracker" className="font-mono text-sm font-semibold uppercase tracking-[0.08em] text-ink">
@@ -264,7 +264,7 @@ export default function CallTracker({
               )}
               <span
                 className="relative inline-flex h-2 w-2 rounded-full"
-                style={{ background: quote.open ? UP : "rgb(27 42 74 / 0.3)" }}
+                style={{ background: quote.open ? UP : "rgb(200 210 234 / 0.35)" }}
               />
             </span>
             {quote.open ? "Live" : "Market closed"}
@@ -284,7 +284,7 @@ export default function CallTracker({
               onClick={() => setRange(r.id)}
               aria-pressed={range === r.id}
               className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 sm:px-3 text-sm font-semibold transition ${
-                range === r.id ? "bg-signal/10 text-signal-deep" : "text-navy/55 hover:bg-navy/5 hover:text-ink"
+                range === r.id ? "bg-signal/10 text-signal-soft" : "text-navy/55 hover:bg-navy/5 hover:text-ink"
               }`}
             >
               {r.label}
@@ -528,7 +528,7 @@ export default function CallTracker({
           label={`Time, ${report.horizon ?? "12-month"} hold`}
           value={timeProgress}
           note={`Day ${dayN} of ${Math.round((horizonEnd - callT) / DAY)}`}
-          color="rgb(27 42 74 / 0.4)"
+          color="rgb(200 210 234 / 0.45)"
         />
       </dl>
     </section>

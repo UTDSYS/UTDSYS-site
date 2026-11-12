@@ -7,8 +7,8 @@ import content from "@/lib/content";
 import Image from "next/image";
 
 /**
- * Fixed site nav. On the home page it sits over the hero instead
- * (`data-home`, styled in globals.css), with a white brand over the crest.
+ * Fixed site nav, the same on every page: a translucent bar over the dark
+ * ground, so any page is one click from any other.
  *
  * Desktop shows the links inline; below lg they collapse behind a menu
  * toggle so the links + wordmark never overflow a narrow viewport.
@@ -16,8 +16,6 @@ import Image from "next/image";
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  // Home sits the brand and menu toggle over the navy crest panel.
-  const home = pathname === "/";
   // A section stays lit on its sub-pages, e.g. a single research report.
   const inSection = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -31,37 +29,25 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <nav
-      data-home={home ? "true" : undefined}
-      className="site-nav fixed inset-x-0 top-0 z-30 border-b border-navy/5 bg-offwhite"
-    >
-      {/* Home runs edge to edge so the link pill can sit wholly in the light
-          field, clear of the crest panel's edge; it only fits from 1440px, so
-          below that the home page uses the menu toggle. */}
-      <div
-        className={`mx-auto flex items-center justify-between px-6 py-4 sm:py-5 ${
-          home ? "max-w-none lg:px-10" : "max-w-6xl"
-        }`}
-      >
+    <nav className="site-nav fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-offwhite/75 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:py-5">
         <Link
           href="/"
-          className={`flex items-center gap-3 font-display text-lg font-semibold tracking-tight transition ${
-            home ? "text-white hover:text-white/75" : "text-ink hover:text-signal-deep"
-          }`}
+          className="flex items-center gap-3 font-display text-lg font-semibold tracking-tight text-ink transition hover:text-signal-soft"
         >
           <Image src="/logo.png" alt="" width={40} height={40} priority className="h-10 w-10 shrink-0" />
           {content.brand.name}
         </Link>
 
         {/* Desktop links */}
-        <div className={`nav-links hidden items-center gap-8 ${home ? "min-[1440px]:flex" : "lg:flex"}`}>
+        <div className="nav-links hidden items-center gap-8 lg:flex">
           {content.nav.links.map((l) =>
             "cta" in l ? (
               <Link
                 key={l.label}
                 href={l.href}
                 aria-current={pathname === l.href ? "page" : undefined}
-                className="nav-cta rounded-full bg-signal-deep px-4 py-2 font-mono text-[0.8rem] uppercase tracking-[0.08em] text-white shadow-[0_6px_20px_-6px_rgb(29_63_184/0.6)] transition hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                className="nav-cta rounded-full bg-signal-deep px-4 py-2 font-mono text-[0.8rem] uppercase tracking-[0.08em] text-white shadow-[0_6px_20px_-6px_rgb(29_63_184/0.6)] transition hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
                 {l.label}
               </Link>
@@ -69,8 +55,8 @@ export default function Nav() {
               <Link
                 key={l.label}
                 href={l.href}
-                className={`font-mono text-[0.8rem] uppercase tracking-[0.08em] transition hover:text-signal ${
-                  inSection(l.href) ? "text-signal" : "text-navy/70"
+                className={`font-mono text-[0.8rem] uppercase tracking-[0.08em] transition hover:text-signal-soft ${
+                  inSection(l.href) ? "text-signal-soft" : "text-navy/70"
                 }`}
               >
                 {l.label}
@@ -85,11 +71,7 @@ export default function Nav() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className={`relative z-30 flex h-9 w-9 items-center justify-center rounded-full transition ${
-            home
-              ? "text-white hover:text-white/75 lg:text-navy lg:hover:text-signal min-[1440px]:hidden"
-              : "text-navy hover:text-signal lg:hidden"
-          }`}
+          className="relative z-30 flex h-9 w-9 items-center justify-center rounded-full text-ink transition hover:text-signal-soft lg:hidden"
         >
           <span className="sr-only">Menu</span>
           <svg
@@ -129,9 +111,7 @@ export default function Nav() {
 
       {/* Mobile dropdown panel */}
       <div
-        className={`overflow-hidden border-navy/5 ${open ? "border-t" : ""} ${
-          home ? "bg-offwhite min-[1440px]:hidden" : "lg:hidden"
-        }`}
+        className={`overflow-hidden border-white/10 lg:hidden ${open ? "border-t" : ""}`}
         style={{
           maxHeight: open ? "24rem" : "0",
           transition: "max-height 0.35s cubic-bezier(0.22,0.7,0.24,1)",
@@ -144,7 +124,7 @@ export default function Nav() {
                 key={l.label}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="my-3 rounded-full bg-signal-deep py-3 text-center font-mono text-xs uppercase tracking-[0.08em] text-white transition hover:bg-ink"
+                className="my-3 rounded-full bg-signal-deep py-3 text-center font-mono text-xs uppercase tracking-[0.08em] text-white transition hover:bg-signal"
               >
                 {l.label}
               </Link>
@@ -153,8 +133,8 @@ export default function Nav() {
                 key={l.label}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className={`border-b border-navy/5 py-3.5 font-mono text-xs uppercase tracking-[0.08em] transition hover:text-signal ${
-                  inSection(l.href) ? "text-signal" : "text-navy/70"
+                className={`border-b border-navy/5 py-3.5 font-mono text-xs uppercase tracking-[0.08em] transition hover:text-signal-soft ${
+                  inSection(l.href) ? "text-signal-soft" : "text-navy/70"
                 }`}
               >
                 {l.label}

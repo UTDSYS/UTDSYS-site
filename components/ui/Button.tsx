@@ -7,11 +7,11 @@ const base =
   "inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-medium tracking-tight transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-offwhite disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-offwhite hover:bg-signal",
+  primary: "bg-ink text-offwhite hover:bg-signal hover:text-white",
   secondary:
-    "border border-navy/25 text-navy hover:border-signal hover:text-signal",
+    "border border-navy/25 text-navy hover:border-signal hover:text-signal-soft",
   signal: "bg-signal text-white hover:brightness-110",
-  deep: "bg-signal-deep text-white hover:bg-ink",
+  deep: "bg-signal-deep text-white hover:bg-signal",
   // for navy grounds
   "outline-light": "border border-white/35 text-white hover:border-white",
 };

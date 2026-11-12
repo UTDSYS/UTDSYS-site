@@ -55,20 +55,40 @@ const content = {
       {
         name: "Quantitative research",
         body: "Portfolio research, tested on past data and in paper trading.",
-        href: "/quantitative-research",
+        href: "/work#quantitative",
       },
       {
         name: "Fundamental research",
         body: "Bottom-up research on public companies.",
-        href: "/fundamental-research",
+        href: "/work#fundamental",
       },
     ],
     primary: { label: "Get involved", href: "/get-involved" },
+    // The landscape version of the hero (components/LandscapeHero.tsx): the
+    // lede under the wordmark, and the note beside the equation.
+    lede: "Student research and design team.",
+    // "Who we are" on the home page, between the landscape and the work: one
+    // statement, read as a sentence.
+    about: {
+      heading: "Who we are",
+      statement:
+        "We're a student research group at the University of Toronto that got hooked on markets by trading our own accounts. Now we take them apart with data, code and math, turning hunches into research we can back.",
+    },
+    // "Our work" on the home page: one showcase per project, the robust
+    // portfolios study first, then the fundamental reports.
+    work: {
+      heading: "Our work",
+      intro: "What the desks are researching now, with the data behind it.",
+      readReport: "Read the report",
+    },
+    landscapeNote: "Gradient descent on an illustrative loss surface.",
+    scrollCue: "Scroll",
+    skipLabel: "Skip",
   },
   nav: {
     links: [
-      { label: "Quantitative Research", href: "/quantitative-research" },
-      { label: "Fundamental Research", href: "/fundamental-research" },
+      // both desks' work has its own page, so the nav never replays the landscape
+      { label: "Our Work", href: "/work" },
       { label: "Team", href: "/team" },
       // Rendered as the nav's call to action rather than a plain link.
       { label: "Get Involved", href: "/get-involved", cta: true },
@@ -155,7 +175,7 @@ const content = {
     heading: "Fundamental research",
     sampleNotice:
       "Sample reports shown for layout. Companies and figures are fictitious; first published coverage is in progress.",
-    backLabel: "All research",
+    backLabel: "Our work",
     reportHeading: "Full report",
     reportPending: "The full write-up is being finalised and will be published here.",
     // shown when a call is published as its financial model rather than a write-up
@@ -287,7 +307,7 @@ const content = {
       heading: "Studies",
       label: "Study",
       readLabel: "Read the study",
-      backLabel: "Quantitative research",
+      backLabel: "Our work",
       sections: {
         overview: "Overview",
         findings: "What the backtests found",
@@ -305,6 +325,8 @@ const content = {
           slug: "robust-portfolios",
           name: "Robust portfolios",
           status: "Paper trading on Alpaca",
+          // one line under the name on its showcase
+          tagline: "Portfolios built to stay sound when their forecasts are wrong.",
           question:
             "Robust portfolios are designed to account for errors in their forecasts. Can they lower risk without giving up risk-adjusted return?",
           finding:
@@ -420,6 +442,14 @@ const content = {
       ],
     },
     join: { text: "Interested in contributing to our research?", label: "Get involved", href: "/get-involved" },
+  },
+  // The site-wide footer (components/Footer.tsx); its links reuse the nav
+  // and the contact channels.
+  footer: {
+    line: "A student research group at the University of Toronto.",
+    pagesHeading: "Pages",
+    reachHeading: "Reach us",
+    note: "Student research for educational purposes. Nothing on this site is investment advice.",
   },
   contact: {
     email: "info@utdsys.com",

@@ -60,7 +60,7 @@ function Figure({
   children: React.ReactNode;
 }) {
   return (
-    <figure className="border border-navy/15 bg-white p-6 sm:p-8">
+    <figure className="border border-navy/15 bg-white/[0.03] p-6 sm:p-8">
       <p className="font-display text-xl font-semibold tracking-tight text-ink">{title}</p>
       <div className="mt-6">{children}</div>
       <figcaption className="mt-6 border-t border-navy/8 pt-4 text-sm leading-relaxed text-navy/60">
@@ -81,8 +81,8 @@ export default async function StudyPage({ params }: Props) {
     <main className="relative min-h-screen pb-24">
       <header className="mx-auto max-w-6xl px-6 pt-28 sm:pt-36">
         <Link
-          href="/quantitative-research"
-          className={`${label} group inline-flex items-center gap-2 text-navy/50 transition hover:text-signal-deep`}
+          href="/work#quantitative"
+          className={`${label} group inline-flex items-center gap-2 text-navy/50 transition hover:text-signal-soft`}
         >
           <span aria-hidden="true" className="transition group-hover:-translate-x-1">
             ←
@@ -92,7 +92,7 @@ export default async function StudyPage({ params }: Props) {
         <h1 className="font-display mt-10 text-balance text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[0.95] tracking-[-0.01em] text-ink">
           {study.name}
         </h1>
-        <p className="font-display mt-6 max-w-[46rem] text-balance text-xl leading-snug tracking-tight text-signal-deep sm:text-2xl">
+        <p className="font-display mt-6 max-w-[46rem] text-balance text-xl leading-snug tracking-tight text-signal-soft sm:text-2xl">
           {study.finding}
         </p>
 
@@ -133,7 +133,7 @@ export default async function StudyPage({ params }: Props) {
         <ol className="max-w-[44rem] divide-y divide-navy/10 border-y border-navy/10">
           {study.findings.map((f, i) => (
             <li key={f} className="grid grid-cols-[2.5rem_minmax(0,1fr)] py-5">
-              <span className="font-mono text-xs tabular-nums leading-7 text-signal-deep">
+              <span className="font-mono text-xs tabular-nums leading-7 text-signal-soft">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <p className="text-base leading-relaxed text-navy/80 sm:text-lg">{f}</p>
@@ -197,7 +197,7 @@ export default async function StudyPage({ params }: Props) {
       </Section>
 
       <Section id="paper" title={sections.paper}>
-        <div className="border border-navy/15 bg-white p-6 sm:p-8">
+        <div className="border border-navy/15 bg-white/[0.03] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="max-w-[34rem] text-base leading-relaxed text-navy/70">{study.paper.intro}</p>
             <p className="inline-flex items-center gap-2 bg-navy/[0.05] px-3 py-1 text-xs font-medium text-navy/70">
@@ -220,7 +220,7 @@ export default async function StudyPage({ params }: Props) {
         <ol className="max-w-[44rem] space-y-3.5">
           {study.reading.map((n) => (
             <li key={n} className="grid grid-cols-[2.5rem_minmax(0,1fr)]">
-              <span className="font-mono text-xs tabular-nums leading-relaxed text-signal-deep">[{n}]</span>
+              <span className="font-mono text-xs tabular-nums leading-relaxed text-signal-soft">[{n}]</span>
               <p className="text-[0.9375rem] leading-relaxed text-navy/80">{refs[n - 1]}</p>
             </li>
           ))}

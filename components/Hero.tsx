@@ -35,7 +35,7 @@ export default function Hero() {
                   href={d.href}
                   className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
                 >
-                  <span className="font-display text-lg font-semibold tracking-tight text-ink transition group-hover:text-signal-deep">
+                  <span className="font-display text-lg font-semibold tracking-tight text-ink transition group-hover:text-signal-soft">
                     {d.name}
                   </span>
                   <span className="mt-1 block text-base leading-relaxed text-navy/70">{d.body}</span>

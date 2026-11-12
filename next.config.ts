@@ -1,14 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // /projects was split into the two research sections.
   async redirects() {
     return [
-      {
-        source: "/projects",
-        destination: "/quantitative-research",
-        permanent: true,
-      },
+      // Both research landing pages were retired for one Our Work page; the
+      // studies and reports under them keep their addresses.
+      { source: "/projects", destination: "/work", permanent: true },
+      { source: "/quantitative-research", destination: "/work#quantitative", permanent: true },
+      { source: "/fundamental-research", destination: "/work#fundamental", permanent: true },
       // Contact merged into Get involved; old links land on its channels.
       { source: "/contact", destination: "/get-involved#contact", permanent: true },
       // The blog was retired; send old links home.

@@ -41,7 +41,7 @@ export default function TeamPage() {
         {/* Large, framed cards: the photo sits inset like an ID card. */}
         <ul className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 lg:gap-8">
           {members.map((m, i) => (
-            <li key={i} className="relative border border-navy/20 bg-white p-3 sm:p-6">
+            <li key={i} className="relative border border-navy/20 bg-white/[0.03] p-3 sm:p-6">
               <Portrait m={m} />
               <div className="mt-3 border-t border-navy/12 pt-3 sm:mt-5 sm:pt-4">
                 <p className="font-display text-lg font-semibold tracking-tight text-ink sm:text-2xl">{m.name}</p>

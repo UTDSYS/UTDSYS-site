@@ -25,10 +25,10 @@ export const byNewest = (a: ResearchReport, b: ResearchReport) => b.date.localeC
 export const ratingClass: Record<Rating, string> = {
   Buy: "bg-signal-deep text-white border-signal-deep",
   Hold: "bg-transparent text-navy border-navy/30",
-  Sell: "bg-ink text-white border-ink",
+  Sell: "bg-ink text-offwhite border-ink",
 };
 
 /** Price moves, and only price moves, read green up and red down. */
-export const UP = "#059669";
-export const DOWN = "#dc2626";
+export const UP = "#34d399";
+export const DOWN = "#f87171";
 export const moveColor = (change: number) => (change >= 0 ? UP : DOWN);

@@ -32,7 +32,7 @@ export default function Disclosures() {
           Want to cover a name with us?{" "}
           <Link
             href="/get-involved"
-            className="font-medium text-signal-deep underline decoration-signal-deep/30 underline-offset-4 transition hover:decoration-signal-deep"
+            className="font-medium text-signal-soft underline decoration-signal-deep/30 underline-offset-4 transition hover:decoration-signal-deep"
           >
             Get involved
           </Link>

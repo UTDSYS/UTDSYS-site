@@ -37,8 +37,8 @@ export default async function ReportPage({ params }: Props) {
     <main className="relative min-h-screen">
       <div className="mx-auto max-w-7xl px-6 pb-28 pt-28 sm:pt-36">
         <Link
-          href="/fundamental-research"
-          className="group inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-navy/50 transition hover:text-signal-deep"
+          href="/work#fundamental"
+          className="group inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-navy/50 transition hover:text-signal-soft"
         >
           <span aria-hidden="true" className="transition group-hover:-translate-x-1">
             ←
@@ -52,7 +52,7 @@ export default async function ReportPage({ params }: Props) {
             <h1 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl">
               {report.company}
             </h1>
-            <p className="font-display mt-3 text-xl leading-snug tracking-tight text-signal-deep md:text-2xl">
+            <p className="font-display mt-3 text-xl leading-snug tracking-tight text-signal-soft md:text-2xl">
               {report.headline}
             </p>
             <p className="mt-3 text-base font-medium text-ink">{report.analysts.join(" · ")}</p>
@@ -90,7 +90,7 @@ export default async function ReportPage({ params }: Props) {
                 href={report.pdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-signal-deep underline decoration-signal-deep/30 underline-offset-4 transition hover:decoration-signal-deep"
+                className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-signal-soft underline decoration-signal-deep/30 underline-offset-4 transition hover:decoration-signal-deep"
               >
                 Open PDF ↗
               </a>
@@ -100,18 +100,18 @@ export default async function ReportPage({ params }: Props) {
             <object
               data={report.pdf}
               type="application/pdf"
-              className="mt-6 h-[85vh] w-full rounded-sm border border-navy/12 bg-white"
+              className="mt-6 h-[85vh] w-full rounded-sm border border-navy/12 bg-white/[0.03]"
             >
               <p className="p-8 text-sm text-navy/60">
                 This browser can&apos;t show the PDF inline.{" "}
-                <a href={report.pdf} className="text-signal-deep underline">
+                <a href={report.pdf} className="text-signal-soft underline">
                   Download it
                 </a>
                 .
               </p>
             </object>
           ) : report.model ? (
-            <div className="mt-6 rounded-sm border border-navy/12 bg-white">
+            <div className="mt-6 rounded-sm border border-navy/12 bg-white/[0.03]">
               <div className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
                 <div>
                   <p className="font-display text-xl font-semibold tracking-tight text-ink">{model.title}</p>
@@ -120,7 +120,7 @@ export default async function ReportPage({ params }: Props) {
                 <a
                   href={report.model.file}
                   download
-                  className="inline-flex shrink-0 items-center rounded-full bg-signal-deep px-6 py-3 text-sm font-medium text-white transition hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                  className="inline-flex shrink-0 items-center rounded-full bg-signal-deep px-6 py-3 text-sm font-medium text-white transition hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   {model.download}
                 </a>
@@ -169,7 +169,7 @@ export default async function ReportPage({ params }: Props) {
               </div>
             </div>
           ) : (
-            <div className="mt-6 flex min-h-[14rem] sm:min-h-[22rem] flex-col items-center justify-center gap-3 rounded-sm border border-dashed border-navy/20 bg-white/40 px-6 text-center">
+            <div className="mt-6 flex min-h-[14rem] sm:min-h-[22rem] flex-col items-center justify-center gap-3 rounded-sm border border-dashed border-navy/20 bg-white/[0.03] px-6 text-center">
               <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-navy/45">
                 PDF · {report.exchange}:{report.ticker}
               </span>

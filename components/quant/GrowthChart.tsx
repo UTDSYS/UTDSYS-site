@@ -8,7 +8,7 @@ const START = 10_000;
 
 const stroke: Record<string, { color: string; width: number; dash?: string }> = {
   Robust: { color: "var(--color-signal)", width: 2.25 },
-  "Lowest volatility": { color: "rgb(27 42 74 / 0.4)", width: 1.5 },
+  "Lowest volatility": { color: "rgb(200 210 234 / 0.45)", width: 1.5 },
   "Equal weighting": { color: "var(--color-ink)", width: 1.5, dash: "5 4" },
 };
 
@@ -106,7 +106,7 @@ export default function GrowthChart({ data, drawdownLabel }: { data: Data; drawd
               x2={W}
               y1={gy(t / START)}
               y2={gy(t / START)}
-              stroke="rgb(27 42 74 / 0.08)"
+              stroke="rgb(200 210 234 / 0.1)"
               vectorEffect="non-scaling-stroke"
             />
           ))}
@@ -140,7 +140,7 @@ export default function GrowthChart({ data, drawdownLabel }: { data: Data; drawd
               x2={W}
               y1={dy(t)}
               y2={dy(t)}
-              stroke="rgb(27 42 74 / 0.08)"
+              stroke="rgb(200 210 234 / 0.1)"
               vectorEffect="non-scaling-stroke"
             />
           ))}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Source_Serif_4, Source_Sans_3 } from "next/font/google";
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 // Distinct var names (`--ff-*`) so the Tailwind @theme tokens can reference
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f8fa",
+  themeColor: "#050b1c",
 };
 
 export default function RootLayout({
@@ -44,7 +45,9 @@ export default function RootLayout({
         {/* Nav lives here (not per-page) so route transitions can animate the
             page content without disturbing the fixed nav. */}
         <Nav />
-        {children}
+        {/* the page grows so the footer always sits at the bottom */}
+        <div className="flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );
