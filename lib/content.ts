@@ -78,7 +78,6 @@ const content = {
     // portfolios study first, then the fundamental reports.
     work: {
       heading: "Our work",
-      intro: "What the desks are researching now, with the data behind it.",
       readReport: "Read the report",
     },
     landscapeNote: "Gradient descent on an illustrative loss surface.",
@@ -326,8 +325,6 @@ const content = {
         references: "References",
       },
       resultsColumns: ["Strategy", "Volatility", "Largest drawdown", "Sharpe ratio"],
-      // labels the report's headline numbers as historical, not paper trading
-      backtestLabel: "Backtest",
       // Each study is a report: what was asked, what was found, and how it
       // was tested. The method itself stays internal.
       items: [
@@ -344,12 +341,6 @@ const content = {
           overview: [
             "A portfolio optimiser relies on forecasts of how assets will behave, and those forecasts are always partly wrong. Standard optimisers treat them as exact, which tends to produce concentrated portfolios that perform poorly once the forecasts miss.",
             "A robust portfolio is built to remain sound when its forecasts are wrong. This study asks whether that design delivers a measurable benefit over two simple alternatives: holding every asset in equal weight, and holding the mix with the lowest forecast volatility.",
-          ],
-          figures: [
-            { value: "53", unit: "years of data", label: "" },
-            { value: "3", unit: "markets", label: "" },
-            { value: "10–13%", unit: "", label: "less volatility than equal weighting" },
-            { value: "0.1%", unit: "", label: "trading cost on every dollar traded" },
           ],
           findings: [
             "The robust portfolio was less volatile than equal weighting in all three markets, by 10 to 13%. The difference is statistically significant in each market (p < 0.001).",

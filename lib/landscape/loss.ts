@@ -1,16 +1,18 @@
 /**
  * The loss surface behind the home page, and the optimizer that runs on it.
- * Illustrative: a bowl with three valleys of different depth, plus a small
- * ripple. Coordinates are in [-1, 1]².
+ * Illustrative: a bowl with one deep valley, a few shallower ones scattered
+ * round it, and a small ripple. Coordinates are in [-1, 1]².
  */
 const well = (x: number, y: number, cx: number, cy: number, d: number, w: number) =>
   d * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / w);
 
 export const L = (x: number, y: number) =>
   0.35 * (x * x + y * y) -
-  well(x, y, 0.42, -0.3, 0.95, 0.08) -
-  well(x, y, -0.5, 0.42, 0.6, 0.055) -
-  well(x, y, -0.15, -0.62, 0.4, 0.035) +
+  well(x, y, 0.35, -0.2, 0.95, 0.1) -
+  well(x, y, -0.55, 0.15, 0.4, 0.06) -
+  well(x, y, -0.2, -0.7, 0.25, 0.025) -
+  well(x, y, -0.3, 0.7, 0.25, 0.03) -
+  well(x, y, 0.7, 0.45, 0.15, 0.02) +
   0.045 * Math.sin(5.5 * x) * Math.cos(5 * y);
 
 const E = 1e-3;

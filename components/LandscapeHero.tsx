@@ -18,8 +18,9 @@ const SKIP_MS = 1500;
  * sticks to the screen while the page scrolls; the camera rides one
  * optimizer down into the deepest valley, climbs out to show a run stuck in
  * a shallow one, then rises to a top-down contour map. No captions: like the
- * object in any good hero, the landscape is left to speak for itself. The
- * work follows below (components/showcase/OurWork.tsx).
+ * object in any good hero, the landscape is left to speak for itself. At the
+ * end the wordmark returns over the dimmed map, and the frame scrolls away as
+ * one block into Who we are (components/About.tsx).
  */
 export default function LandscapeHero() {
   const { eyebrow, primary, lede, landscapeNote, scrollCue, skipLabel, checkpointsHeading, checkpoints } = content.hero;
@@ -33,6 +34,7 @@ export default function LandscapeHero() {
   const readout = useRef<HTMLDivElement>(null);
   const skip = useRef<HTMLButtonElement>(null);
   const fade = useRef<HTMLDivElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
   const stageRows = useRef<(HTMLLIElement | null)[]>([]);
   // set while Skip is playing the ride: where it started from, and when
   const skipping = useRef<{ from: number; start: number } | null>(null);
@@ -67,23 +69,27 @@ export default function LandscapeHero() {
 
     // Fade the opening copy with the camera's smoothed progress, not the raw scroll.
     const onFrame = (p: number, s: string) => {
-      const o = 1 - smooth(0, 0.05, p);
+      // At the end the map dims and the wordmark comes back over it as a
+      // title card; then the stage lets go and the whole frame scrolls up
+      // as one block, with Who we are following below.
+      const end = smooth(0.8, 0.92, p);
+      const intro = 1 - smooth(0, 0.05, p);
+      const o = Math.max(intro, end);
       if (copy.current) {
         copy.current.style.opacity = String(o);
-        copy.current.style.transform = `translateY(${(1 - o) * -24}px)`;
+        // it leaves upward at the start and rises back into place at the end
+        copy.current.style.transform = `translateY(${p < 0.5 ? (1 - intro) * -24 : (1 - end) * 24}px)`;
         copy.current.style.visibility = o < 0.01 ? "hidden" : "visible";
       }
       if (cue.current) cue.current.style.opacity = String(1 - smooth(0, 0.02, p));
       if (note.current) note.current.style.opacity = String(1 - smooth(0.02, 0.06, p));
-      // at the end the map dissolves into the page, and everything over it
-      // goes with it, so the section below arrives without a seam
-      // (About rises over the ride's last screen, its text arriving at p ≈ 0.9)
-      const out = smooth(0.8, 0.96, p);
-      if (fade.current) fade.current.style.opacity = String(out);
-      if (readout.current) readout.current.style.opacity = String(1 - out);
-      if (skip.current) skip.current.style.opacity = String(1 - out);
-      // the checkpoints take the wordmark's place once it has gone
-      if (stages.current) stages.current.style.opacity = String(smooth(0.05, 0.09, p) * (1 - out));
+      if (fade.current) fade.current.style.opacity = String(0.6 * end);
+      // and its lower part runs out into the page, so the frame has no bottom edge as it leaves
+      if (foot.current) foot.current.style.opacity = String(end);
+      if (readout.current) readout.current.style.opacity = String(1 - end);
+      if (skip.current) skip.current.style.opacity = String(1 - end);
+      // the checkpoints take the wordmark's place while it is gone
+      if (stages.current) stages.current.style.opacity = String(smooth(0.05, 0.09, p) * (1 - smooth(0.74, 0.8, p)));
       let current = 0;
       checkpoints.forEach((c, i) => {
         if (p >= c.from) current = i;
@@ -112,8 +118,13 @@ export default function LandscapeHero() {
       <section ref={runway} className="landscape-runway relative h-[600svh] bg-[#050b1c] text-white">
         <div className="sticky top-0 h-svh overflow-hidden">
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 block h-full w-full" />
-          {/* the page's own ground, faded in over the map as the ride ends */}
+          {/* dims the map behind the title card at the end of the ride */}
           <div ref={fade} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] bg-[#050b1c] opacity-0" />
+          <div
+            ref={foot}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[55%] bg-gradient-to-b from-[#050b1c]/0 via-[#050b1c]/80 to-[#050b1c] opacity-0"
+          />
 
           <div
             ref={copy}

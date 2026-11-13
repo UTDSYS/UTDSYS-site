@@ -98,26 +98,6 @@ export default async function StudyPage({ params }: Props) {
 
       </header>
 
-      {/* the study in four numbers, on a full-width blue band */}
-      <div className="blue-band mt-14 text-white">
-        <p className={`${label} mx-auto max-w-6xl px-6 pt-10 text-white/55`}>{studies.backtestLabel}</p>
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 px-6 pb-6 sm:pb-8 lg:grid-cols-4">
-          {study.figures.map((f, i) => (
-            <div
-              key={f.value}
-              className={`flex flex-col-reverse justify-end py-6 pr-4 ${i % 2 ? "border-l border-white/12 pl-4 sm:pl-6" : ""} ${i > 0 ? "lg:border-l lg:border-white/12 lg:pl-6" : ""} ${i > 1 ? "border-t border-white/12 lg:border-t-0" : ""}`}
-            >
-              {/* a figure whose unit says it all has no caption; its dt stays for screen readers */}
-              <dt className={f.label ? "mt-2 text-sm leading-snug text-white/60" : "sr-only"}>{f.label || f.unit}</dt>
-              <dd className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                {f.value}
-                {f.unit && <span className="ml-2 text-lg font-semibold text-white/60">{f.unit}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
       <Section id="overview" title={sections.overview}>
         <p className="font-display max-w-[44rem] text-balance text-xl leading-snug tracking-tight text-ink sm:text-2xl">
           {study.question}
