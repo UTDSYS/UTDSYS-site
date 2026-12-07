@@ -23,7 +23,7 @@ const SKIP_MS = 1500;
  * one block into Who we are (components/About.tsx).
  */
 export default function LandscapeHero() {
-  const { eyebrow, primary, lede, landscapeNote, scrollCue, skipLabel, checkpointsHeading, checkpoints } = content.hero;
+  const { eyebrow, primary, paper, lede, landscapeNote, scrollCue, skipLabel, checkpointsHeading, checkpoints } = content.hero;
   const runway = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
@@ -130,6 +130,17 @@ export default function LandscapeHero() {
             ref={copy}
             className="pointer-events-none absolute bottom-[clamp(32px,9vh,96px)] left-6 right-6 z-10 max-w-[40rem] sm:left-10 lg:left-[clamp(40px,5vw,80px)]"
           >
+            {/* the headline: the AAAI-27 paper, featured at the top of Our work */}
+            <a
+              href="#paper"
+              className="pointer-events-auto mb-6 inline-flex items-center gap-3 border border-white/20 bg-[#050b1c]/60 py-1.5 pl-1.5 pr-4 text-sm text-white/90 backdrop-blur-sm transition hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
+              <span className="bg-signal px-2 py-0.5 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-white">
+                {paper.badge}
+              </span>
+              <span>{paper.announcement}</span>
+              <span aria-hidden="true">→</span>
+            </a>
             <p className="font-display text-base font-semibold text-white/70">{eyebrow}</p>
             <h1 className="landscape-wordmark mt-4 font-display text-[clamp(4rem,10.5vw,10.5rem)] font-semibold leading-[0.86] tracking-[-0.015em]">
               Decision

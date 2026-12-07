@@ -80,6 +80,17 @@ const content = {
       heading: "Our work",
       readReport: "Read the report",
     },
+    // The headline: the group's AAAI 2027 paper, linked from the hero's title
+    // card and featured at the top of "Our work". The paper itself (title,
+    // authors, PDF) is quantResearch.marketMaking.
+    paper: {
+      badge: "AAAI 2027",
+      announcement: "UTDSYS will be at AAAI 2027!",
+      heading: "UTDSYS will be at AAAI 2027",
+      intro: "Our quantitative desk's paper on learned market making has been accepted to the FinFM workshop at AAAI 2027.",
+      readLabel: "Read the paper",
+      studyLabel: "Read the study",
+    },
     landscapeNote: "Gradient descent on an illustrative loss surface.",
     scrollCue: "Scroll",
     skipLabel: "Skip intro",
@@ -407,6 +418,74 @@ const content = {
           reading: [9, 4, 7],
         },
       ],
+    },
+    // The AAAI 2027 paper, as a quantitative study: a showcase in Our work
+    // and its own page at /quantitative-research/world-model-market-making.
+    // Numbers are from the paper (World-Model-Market-Making repo, paper/main.tex).
+    marketMaking: {
+      slug: "world-model-market-making",
+      name: "World-Model Market Making",
+      status: "FinFM workshop · AAAI 2027",
+      venue: "Accepted to the FinFM workshop at AAAI 2027",
+      title: "When Backtests Lie: Execution Assumptions in Learned Market Making",
+      tagline: "Whether a backtest makes money can depend on how it fills its orders.",
+      authors: ["Sunny Zhang", "Katherine Shaw", "Manas Kohli", "Bosco Yu"],
+      href: "/research/when-backtests-lie-aaai27.pdf",
+      // the first page, rendered from the PDF (pdftoppm -r 150)
+      page: "/research/when-backtests-lie-aaai27-p1.png",
+      summary:
+        "We built a world-model pipeline for market making in E-mini S&P 500 futures on 95 sessions of order-by-order data and found that a single convention in the data feed is enough to turn a losing strategy profitable in a backtest. The execution model, not the strategy, decided the sign of the result.",
+      question:
+        "Learned market-making strategies are judged by replaying past order-book data through a simulator. How much of the edge they report comes from the strategy, and how much from the simulator's assumptions about which orders get filled?",
+      finding:
+        "One rule for reading fill records turned losing strategies profitable, passed a pre-registered holdout test, and was shared by an independent open-source engine.",
+      overview: [
+        "A market maker quotes to buy and sell and earns the spread when both sides fill. Whether a quote fills depends on where it sits in the queue at its price, so a backtest has to simulate the queue, and every result it reports inherits that simulation's assumptions.",
+        "We built such a pipeline for E-mini S&P 500 futures (ES): a learned market model that forecasts price moves, a simulator that replays every exchange message and tracks our exact place in each queue, and decision rules that combine the two. We then tested how far the results move when only the execution model changes.",
+      ],
+      findings: [
+        "Phantom fills. The CME data feed prints a fill for an order that crosses the spread before it removes that order from its old price. A simulator that reads this as a fill at the old price fills our orders just as the market moves away from them. These fills are rare (2 to 5%) but strongly favourable: one strategy goes from losing $2.3k a day to making $4.8k.",
+        "The same mistake in an independent engine. The open-source HftBacktest makes the same error by default. After the correction, the two simulators agree on 99.94% of fills.",
+        "The execution model matters more than the strategy. Across six strategies and four execution models, changing the execution model moves the edge per fill by up to 0.41 ticks, more than the difference between any two strategies under one model.",
+        "No passive edge under correct execution. Every ES quoting strategy we tested loses before fees, even at 0.1 ms latency, and more complex forecasters add no signal over a ridge regression.",
+        "A real signal that does not become a strategy. ES leads Micro E-mini futures (MES) by enough to give +0.046 ticks per order, but the edge disappears once the strategy has to carry its inventory under a position limit.",
+      ],
+      // Table 3 of the paper: a depth-ladder strategy's P&L per day on 27
+      // training days (member fees, 20 ms latency) under each execution model.
+      models: [
+        { id: "touch", name: "Touch", note: "Any trade at our price fills us" },
+        { id: "phantom", name: "Phantom", note: "Exact queue, feed's fill records taken at face value" },
+        { id: "queue", name: "Queue", note: "Exact queue, corrected" },
+        { id: "strict", name: "Strict", note: "Exact queue, stricter fill rule" },
+      ],
+      pnl: [
+        { name: "A0", label: "Reservation price", values: [57.1, -14.4, -18.9, -20.7] },
+        { name: "Ladder d1", label: "Depth ladder, 1 tick", values: [37.2, 2.8, -5.4, -6.4] },
+        { name: "Ladder d2", label: "Depth ladder, 2 ticks", values: [21.8, 4.8, -2.3, -2.9] },
+      ],
+      // Table 3, top: gross edge per fill in ticks on 8 validation days.
+      edge: {
+        columns: ["Strategy", "Touch", "Phantom", "Queue", "Strict"],
+        rows: [
+          ["Shadows, back of best", "+0.221", "−0.070", "−0.097", "−0.107"],
+          ["Shadows, new level", "+0.059", "−0.053", "−0.067", "−0.090"],
+          ["A0", "+0.212", "−0.065", "−0.091", "−0.105"],
+          ["Ladder d0–2", "+0.237", "−0.019", "−0.080", "−0.096"],
+          ["Ladder d1", "+0.297", "−0.009", "−0.093", "−0.106"],
+          ["Ladder d2", "+0.301", "+0.020", "−0.103", "−0.112"],
+        ],
+        caption:
+          "Gross edge per fill in ticks (10 s markout) on 8 validation days, 20 ms latency. One ES tick is $12.50 per contract.",
+      },
+      sections: {
+        overview: "Overview",
+        findings: "What we found",
+        models: "Execution model vs. strategy",
+        paper: "The paper",
+      },
+      chartTitle: "Profit per day of the same strategy under four execution models",
+      chartCaption:
+        "Training days (27), 20 ms latency, member fees. Only the execution model changes; nothing is refit.",
     },
     disclaimer:
       "Student research for educational purposes. Paper-trading results use simulated capital and do not constitute investment advice.",
